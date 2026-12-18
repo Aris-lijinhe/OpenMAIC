@@ -737,7 +737,9 @@ clawhub install openmaic
 | **Clone** | 检测现有仓库，或在执行 clone / 安装依赖前征求确认 |
 | **启动** | 在 `pnpm dev`、`pnpm build && pnpm start`、Docker 之间选择 |
 | **Provider Key** | 推荐配置路径，引导你自己编辑 `.env.local` |
+| **课程需求** | 把你的一句话整理成简短的课程 brief（对象、目标、时长、风格、小测、互动页面）——课堂效果取决于需求文本 |
 | **生成** | 提交异步生成任务，轮询进度直到完成 |
+| **交付** | 返回课堂链接，说明缺失的配图或语音，并给出下一步建议 |
 
 可选配置 `~/.openclaw/openclaw.json`：
 
@@ -758,6 +760,8 @@ clawhub install openmaic
   }
 }
 ```
+
+没有该配置文件的 Agent 工作台（Codex、Claude Code、WorkBuddy 等）可改用环境变量 `OPENMAIC_ACCESS_CODE`、`OPENMAIC_REPO_DIR`、`OPENMAIC_URL`。
 
 </details>
 

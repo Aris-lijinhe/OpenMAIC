@@ -86,7 +86,7 @@ GET {url}/api/generate-classroom/capabilities
 
 ## Requirement-Only Generation
 
-If the user has already clearly asked to generate the classroom and the preconditions are satisfied, submit the generation job immediately. Do not ask for a second confirmation just before calling `/api/generate-classroom`.
+Write the `requirement` as a brief first ([requirement-brief.md](requirement-brief.md)): a one-line topic gives a generic classroom. If the user has already clearly asked to generate the classroom and the preconditions are satisfied, submit the generation job immediately. Do not ask for a second confirmation just before calling `/api/generate-classroom`.
 
 ```text
 POST {url}/api/generate-classroom

@@ -4,11 +4,11 @@ The OpenMAIC Live Demo (open.maic.chat) is the cloud edition — the version off
 
 ## Access Code Setup
 
-1. Read `accessCode` from skill config (`~/.openclaw/openclaw.json` → `skills.entries.openmaic.config.accessCode`).
+1. Look for the access code where the skill's "Where Settings Live" section says: the OpenClaw skill config (`~/.openclaw/openclaw.json` → `skills.entries.openmaic.config.accessCode`), else the `OPENMAIC_ACCESS_CODE` environment variable.
 2. If found, use it directly. Do not ask the user to paste the code into chat.
 3. If not found, tell the user how to get an access code and where to put it:
    - Get your access code: sign in at https://open.maic.chat, click your account in the top-right corner, open "访问码设置" (access code settings), and generate a code (starts with `sk-`).
-   - Add it to the config file: edit `~/.openclaw/openclaw.json` and set `skills.entries.openmaic.config.accessCode` to your access code.
+   - Store it where this agent can read it: in OpenClaw, edit `~/.openclaw/openclaw.json` and set `skills.entries.openmaic.config.accessCode`; in other agents (Claude Code, Codex, DeepTutor…), export `OPENMAIC_ACCESS_CODE` in the shell profile or the agent's environment settings, then restart the agent.
    Wait for the user to confirm before continuing. Do not ask them to paste the code in chat.
 4. Verify connectivity: `GET https://open.maic.chat/api/health` with `Authorization: Bearer <access-code>`
    - On success: confirm connection and proceed to generation.

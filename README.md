@@ -852,7 +852,9 @@ Or, in other agent workbenches such as Codex, DeepSeek, or WorkBuddy, import the
 | **Clone** | Detect an existing checkout or ask before cloning/installing |
 | **Startup** | Choose between `pnpm dev`, `pnpm build && pnpm start`, or Docker |
 | **Provider Keys** | Recommend a provider path; you edit `.env.local` yourself |
+| **Brief** | Turn your ask into a short course brief (audience, goals, length, style, quizzes, interactive pages) — the requirement text is what shapes the classroom |
 | **Generation** | Submit an async generation job and poll until it completes |
+| **Delivery** | Return the classroom link, report missing media, and suggest a next step |
 
 Optional config in `~/.openclaw/openclaw.json`:
 
@@ -873,6 +875,8 @@ Optional config in `~/.openclaw/openclaw.json`:
   }
 }
 ```
+
+In agent workbenches without that file (Codex, Claude Code, WorkBuddy, …), set the environment variables `OPENMAIC_ACCESS_CODE`, `OPENMAIC_REPO_DIR` and `OPENMAIC_URL` instead.
 
 </details>
 

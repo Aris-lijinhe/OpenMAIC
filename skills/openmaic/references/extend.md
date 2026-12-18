@@ -21,7 +21,7 @@ This reference takes priority over the `accessCode` auto-shortcut in Phase 0: if
 - **自用 / 不需要远程**：直接 `git clone` 上游 `THU-MAIC/OpenMAIC`，本地改、本地跑。最简单——不 fork、不管 CI。你对上游无写权限，不可能误推；建议本地 `git commit` 到一条分支做版本回滚。
 - **需要远程**（备份 / 多机同步 / 协作 / 从 GitHub 部署 / 回馈上游）：fork → clone 你的 fork → 推到 fork。fork 的唯一意义是"拥有一个能 push 的远程"。
 
-**安装与启动** → 复用现有本地部署 reference，不要重写流程：[clone.md](clone.md)（clone + `pnpm install`，后者会在 postinstall 构建全部 `@openmaic/*` 包并同步 vendor 包）、[startup-modes.md](startup-modes.md)（启动方式）、[provider-keys.md](provider-keys.md)（provider key）。
+**安装与启动** → 复用现有本地部署 reference，不要重写流程：[clone.md](clone.md)（clone + `pnpm install`，后者会在 postinstall 构建全部 `@openmaic/*` 包并同步 interactive 场景资源）、[startup-modes.md](startup-modes.md)（启动方式）、[provider-keys.md](provider-keys.md)（provider key）。
 
 **禁用 publish CI —— 注意"触发 workflow"≠"跑 publish job"：** fork 自带 `.github/workflows/publish-packages.yml` 和 `publish-openmaic-skill.yml`，要分两层看：
 
@@ -30,7 +30,7 @@ This reference takes priority over the `accessCode` auto-shortcut in Phase 0: if
 
 所以 fork 里的 token 红叉**只来自命中触发条件的 push**，PR 不会产生；普通 feature 分支推送不匹配触发条件则整个 workflow 都不跑。是否禁用取决于你的 fork 工作流：会往 main 推命中触发的改动就禁用（或去掉触发），否则不用管；纯本地自用、从不 push 同样无需处理。误发版本身已被 environment + token 闸门挡死，不用担心。
 
-**改完代码后运行 / 验证：** 启动方式同 [startup-modes.md](startup-modes.md)，key 同 [provider-keys.md](provider-keys.md)，用 `GET {url}/api/health` 验证，UI / 路由改动在浏览器确认。若你改动了 `packages/@openmaic/*` 的**源码**，要先重建对应包的 `dist/`（消费方解析的是 `dist/` 不是 `src/`；依赖顺序 `dsl → generation → storage → importer → renderer → editor`，`pnpm install` 的 postinstall 已按此顺序构建，单包可用各自 `pnpm run build`）。
+**改完代码后运行 / 验证：** 启动方式同 [startup-modes.md](startup-modes.md)，key 同 [provider-keys.md](provider-keys.md)，用 `GET {url}/api/health` 验证，UI / 路由改动在浏览器确认。若你改动了 `packages/@openmaic/*` 的**源码**，要先重建对应包的 `dist/`（消费方解析的是 `dist/` 不是 `src/`；依赖顺序 `dsl → geometry → generation → storage → importer → renderer → editor → exporter`，`pnpm install` 的 postinstall 已按此顺序构建，单包可用各自 `pnpm run build`）。
 
 ## Route To The Right Sub-Reference
 
@@ -49,7 +49,7 @@ Typical examples to help the user pick:
 
 Each is tagged with where it bites: **[product/fork]** (working inside the OpenMAIC repo), **[SDK]** (consuming packages in a separate app), or **[both]**.
 
-- **[product/fork] `dist/` is gitignored in a source checkout.** In a fork/monorepo, each `@openmaic/*` package ships source only; its `dist/` is produced by `postinstall` (builds `dsl → generation → storage → importer → renderer → editor → exporter` in dependency order). If you `git clean -fdx` or nuke `node_modules`, re-run `pnpm install` or the packages won't resolve. (Published npm packages — the [SDK] path — ship built `dist/`, so this does not apply there.)
+- **[product/fork] `dist/` is gitignored in a source checkout.** In a fork/monorepo, each `@openmaic/*` package ships source only; its `dist/` is produced by `postinstall` (builds `dsl → geometry → generation → storage → importer → renderer → editor → exporter` in dependency order, then syncs the interactive-scene assets). If you `git clean -fdx` or nuke `node_modules`, re-run `pnpm install` or the packages won't resolve. (Published npm packages — the [SDK] path — ship built `dist/`, so this does not apply there.)
 - **[product/fork] `workspace:*` are symlinks.** Inside the monorepo, `@openmaic/*` resolve to live `packages/@openmaic/*` source via pnpm workspace links. Editing a package's `src/` is picked up on its next build — but consumers see the built `dist/`, not `src/`, so rebuild the package after source changes.
 - **[both] The renderer hard-depends on Tailwind v4.** `@openmaic/renderer` has `tailwindcss: ">=4"` as a peer. Tailwind v4 uses `@theme`/`@source` CSS directives, not a JS config — see [extend-cookbook.md](extend-cookbook.md) (branding) before touching styles.
 - **[product/fork] `@/*` path alias** is anchored at the repo root (`tsconfig.json` → `"@/*": ["./*"]`), not inside `packages/`.
